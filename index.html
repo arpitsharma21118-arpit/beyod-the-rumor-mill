@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PrepBridge — Placement prep, made clearer</title>
+<style>
+  :root{
+    --ink:#17221f; --muted:#6d7975; --paper:#f6f7f3; --card:#ffffff; --line:#e7ebe5;
+    --green:#176b52; --green2:#e7f4ed; --lime:#d9f27a; --orange:#f5a46b; --blue:#eaf1f8;
+    --shadow:0 16px 45px rgba(28,48,40,.07); --radius:20px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer}
+  .app{max-width:1440px;margin:0 auto;min-height:100vh;display:grid;grid-template-columns:245px 1fr;}
+  aside{background:#fbfcf9;border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:30px;}
+  .brand{display:flex;align-items:center;gap:11px;padding:0 10px}
+  .logo{width:38px;height:38px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:#fff;font-weight:800;letter-spacing:-1px;font-size:17px}
+  .brand strong{font-size:18px;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+  .nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#9aa49f;padding:0 12px;margin-bottom:8px;font-weight:800}
+  .nav{display:grid;gap:5px}
+  .nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:12px;color:#697570;font-size:13px;font-weight:650;display:flex;align-items:center;gap:12px;transition:.18s}
+  .nav button:hover{background:#f0f4ef;color:var(--ink)}.nav button.active{background:var(--green2);color:var(--green)}
+  .ico{width:19px;text-align:center;font-size:16px}
+  .side-note{margin-top:auto;background:#f0f5ed;border:1px solid #e3ecdf;border-radius:17px;padding:16px}
+  .side-note .spark{font-size:18px}.side-note b{font-size:12px;display:block;margin:8px 0 5px}.side-note p{font-size:11px;color:var(--muted);line-height:1.55;margin:0}
+  main{padding:28px 38px 50px;min-width:0}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:15px}
+  .crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}
+  .top-actions{display:flex;align-items:center;gap:12px}.demo-tag{background:#fff5e9;color:#9a5b27;border:1px solid #f4dfc8;padding:7px 11px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.5px}
+  .avatar{width:36px;height:36px;background:#e7e9dc;color:#506149;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px}
+  .page{display:none;animation:fade .22s ease}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+  h1{font-size:34px;letter-spacing:-1.5px;margin:0 0 8px;line-height:1.1}h2{font-size:21px;letter-spacing:-.6px;margin:0}h3{font-size:15px;margin:0 0 6px;letter-spacing:-.2px}
+  .sub{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+  .hero{background:var(--green);border-radius:25px;padding:30px 32px;color:white;position:relative;overflow:hidden;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;min-height:220px;box-shadow:var(--shadow)}
+  .hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:45px;top:-130px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025)}
+  .hero .eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#cde5d8;font-weight:800;margin-bottom:14px}
+  .hero h1{font-size:32px;max-width:550px}.hero p{color:#d2e4dc;max-width:510px;font-size:13px;line-height:1.7;margin:12px 0 20px}
+  .btn{border:0;border-radius:11px;padding:11px 15px;font-weight:750;font-size:12px;transition:.16s}.btn:hover{transform:translateY(-1px)}.btn-light{background:var(--lime);color:#26351d}.btn-primary{background:var(--green);color:white}.btn-outline{background:white;border:1px solid var(--line);color:var(--ink)}.btn-small{padding:8px 11px;font-size:11px}
+  .hero-art{position:relative;z-index:1;display:flex;align-items:center;justify-content:center}.orbit{width:175px;height:175px;border-radius:50%;background:#26795f;display:grid;place-items:center;position:relative}.orbit:before{content:"";position:absolute;inset:17px;border:1px solid rgba(255,255,255,.22);border-radius:50%}.orbit-inner{width:100px;height:112px;background:#f8f4e9;border-radius:17px;transform:rotate(-7deg);padding:13px;color:#284337;box-shadow:0 12px 25px #0c3d2e66}.orbit-inner span{display:block;font-size:8px;color:#819189;font-weight:800;letter-spacing:1px}.mini-line{height:6px;border-radius:6px;background:#dce8dd;margin-top:9px}.mini-line.short{width:62%}.mini-chip{font-size:7px!important;background:#dff2e5;color:#1b7657!important;padding:5px;border-radius:5px;margin-top:10px;display:inline-block!important}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 27px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;align-items:center;gap:13px}.stat-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#eff5ea;font-size:17px}.stat b{font-size:19px;display:block;letter-spacing:-.7px}.stat small{font-size:10px;color:var(--muted)}
+  .section-head{display:flex;align-items:end;justify-content:space-between;margin:25px 0 13px;gap:10px}.section-head p{margin:4px 0 0}.text-link{border:0;background:transparent;color:var(--green);font-size:11px;font-weight:800}
+  .grid-2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 5px 20px rgba(32,55,44,.025)}
+  .task{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f2ed}.task:last-child{border-bottom:0}.check{width:20px;height:20px;border:1.5px solid #cbd5cc;border-radius:6px;display:grid;place-items:center;color:white;flex:0 0 auto;background:#fff}.check.done{background:var(--green);border-color:var(--green)}.task-title{font-size:12px;font-weight:700}.task small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.progress{height:7px;background:#edf1eb;border-radius:99px;overflow:hidden;margin-top:14px}.progress span{display:block;height:100%;background:#80ad8d;border-radius:99px;width:0;transition:.2s}.progress-meta{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:7px}
+  .tip-card{background:#f7f1e8;border:1px solid #efe4d4}.tip-card .tip-top{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#98734d;font-weight:800}.tip-card h3{font-size:17px;margin:12px 0 7px}.tip-card p{font-size:11px;color:#7c715f;line-height:1.65;margin:0 0 15px}
+  .page-head{display:flex;justify-content:space-between;align-items:end;margin:5px 0 22px;gap:15px}.page-head .sub{max-width:650px}
+  .toolbar{display:flex;gap:9px;margin-bottom:16px;flex-wrap:wrap}.search{flex:1;min-width:200px;border:1px solid var(--line);background:white;border-radius:12px;padding:11px 13px;font-size:12px;outline:none}.search:focus,input:focus,select:focus,textarea:focus{border-color:#8bb79e!important;box-shadow:0 0 0 3px #e5f2e9}
+  .company-grid,.story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.company-card{padding:18px}.company-top{display:flex;align-items:center;gap:11px;margin-bottom:14px}.co-logo{width:41px;height:41px;border-radius:13px;background:#eff4ec;display:grid;place-items:center;font-size:15px;font-weight:850;color:#37644e}.co-logo.blue{background:#eef2f8;color:#496384}.co-logo.gold{background:#f8f0e4;color:#9a7040}.co-logo.pink{background:#f7eded;color:#955e63}.tag{font-size:9px;padding:5px 8px;background:#edf5ed;color:#477351;border-radius:99px;font-weight:800}.tag.gray{background:#f1f3f1;color:#768079}.meta{font-size:10px;color:var(--muted);line-height:1.6}.company-card p{font-size:11px;color:var(--muted);line-height:1.6;margin:9px 0 14px}.card-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0f2ed;padding-top:12px}
+  .story-card{padding:18px}.story-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:12px}.story-card p{font-size:11px;line-height:1.65;color:#66736d;margin:12px 0}.story-info{font-size:10px;color:#8a958e}.verified{font-size:9px;color:#397954;background:#eaf5ed;padding:5px 8px;border-radius:99px;font-weight:800}.pending{font-size:9px;color:#9a6a35;background:#fbf1e3;padding:5px 8px;border-radius:99px;font-weight:800}
+  .filter{border:1px solid var(--line);border-radius:11px;background:white;padding:10px 12px;font-size:11px;color:#66736d}
+  .roadmap{display:grid;grid-template-columns:1fr 1fr;gap:13px}.roadmap-item{border:1px solid var(--line);background:white;border-radius:16px;padding:17px;display:flex;gap:13px}.road-num{width:30px;height:30px;border-radius:10px;background:#eef4e9;color:#4b754f;display:grid;place-items:center;font-weight:850;font-size:12px;flex:0 0 auto}.roadmap-item p{font-size:10px;color:var(--muted);line-height:1.55;margin:5px 0 0}.done-count{background:#f1f5ed;border-radius:99px;padding:6px 10px;font-size:10px;color:#567154;font-weight:800}
+  .form-card{max-width:740px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:750;color:#44534a}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;font-size:12px;outline:none;color:var(--ink)}.field textarea{min-height:90px;resize:vertical}.help{font-size:10px;color:var(--muted);line-height:1.6}
+  .notice{background:#fff8ed;border:1px solid #f1e4cf;border-radius:13px;padding:12px 14px;color:#8b6b44;font-size:10px;line-height:1.6;margin-bottom:16px}
+  .empty{border:1px dashed #d9e1d8;background:#fbfcfa;border-radius:15px;padding:28px;text-align:center;color:var(--muted);font-size:12px;grid-column:1/-1}
+  .footer-note{font-size:10px;color:#89948d;margin-top:24px;line-height:1.6}
+  .toast{position:fixed;bottom:22px;right:22px;background:#1d3e31;color:white;padding:12px 16px;border-radius:12px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s;z-index:20}.toast.show{opacity:1;transform:none}
+  .modal-backdrop{position:fixed;inset:0;background:#16251fc4;display:none;align-items:center;justify-content:center;padding:20px;z-index:30}.modal-backdrop.show{display:flex}.modal{max-width:520px;width:100%;background:white;border-radius:20px;padding:23px;box-shadow:0 20px 70px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.xbtn{border:0;background:#f2f4f1;width:30px;height:30px;border-radius:9px}.modal p{font-size:12px;color:var(--muted);line-height:1.7}.modal ul{padding-left:18px;color:#58675f;font-size:11px;line-height:1.9}
+  @media(max-width:900px){.app{grid-template-columns:1fr}aside{position:sticky;top:0;z-index:10;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.brand{padding:0}.nav-label,.side-note{display:none}.nav{display:flex;overflow-x:auto}.nav button{padding:9px 10px;white-space:nowrap;font-size:11px}.nav .ico{display:none}main{padding:22px 18px 40px}}
+  @media(max-width:650px){.hero{grid-template-columns:1fr;padding:24px;min-height:auto}.hero-art{display:none}.hero h1{font-size:28px}.stat-row{gap:8px}.stat{padding:12px;gap:8px}.stat-icon{display:none}.stat b{font-size:17px}.grid-2,.company-grid,.story-grid,.roadmap{grid-template-columns:1fr}.page-head{align-items:start;flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}h1{font-size:29px}main{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="logo">P</div><div><strong>prepbridge</strong><small>placement prep, made clearer</small></div></div>
+    <div style="flex:1;min-width:0">
+      <div class="nav-label">Workspace</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="active" data-page="home"><span class="ico">⌂</span> Overview</button>
+        <button data-page="companies"><span class="ico">▦</span> Companies</button>
+        <button data-page="stories"><span class="ico">✳</span> Senior stories</button>
+        <button data-page="roadmap"><span class="ico">✓</span> Prep planner</button>
+        <button data-page="share"><span class="ico">＋</span> Share experience</button>
+      </nav>
+    </div>
+    <div class="side-note"><div class="spark">✦</div><b>Good prep starts with clear info.</b><p>Find useful guidance, keep your plan simple, and learn from experiences shared by others.</p></div>
+  </aside>
+  <main>
+    <div class="topbar"><div class="crumb">Workspace <span style="color:#bdc5bf">/</span> <b id="crumbName">Overview</b></div><div class="top-actions"><span class="demo-tag">STUDENT DEMO</span><div class="avatar">ST</div></div></div>
+
+    <section class="page active" id="home">
+      <div class="hero">
+        <div><div class="eyebrow">A calmer way to get placement-ready</div><h1>Make your next placement step a little clearer.</h1><p>Explore company preparation notes, learn from senior-shared experiences and keep your own preparation moving — all in one simple place.</p><button class="btn btn-light" onclick="showPage('companies')">Explore companies <span style="margin-left:10px">→</span></button></div>
+        <div class="hero-art"><div class="orbit"><div class="orbit-inner"><span>YOUR NEXT STEP</span><div class="mini-line"></div><div class="mini-line short"></div><span class="mini-chip">✓ Keep going</span><div class="mini-line"></div><div class="mini-line short"></div></div></div></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="stat-icon">▤</div><div><b>Explore</b><small>Company prep notes</small></div></div>
+        <div class="stat"><div class="stat-icon">✳</div><div><b>Learn</b><small>Senior-shared stories</small></div></div>
+        <div class="stat"><div class="stat-icon">✓</div><div><b>Plan</b><small>Your next steps</small></div></div>
+      </div>
+      <div class="section-head"><div><h2>Your preparation, one step at a time</h2><p class="sub">A small checklist to help you get started.</p></div><button class="text-link" onclick="showPage('roadmap')">Open planner →</button></div>
+      <div class="grid-2">
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Starter checklist</h3><span class="done-count" id="homeProgress">0 of 4 done</span></div><div id="homeTasks"></div><div class="progress"><span id="homeBar"></span></div><div class="progress-meta"><span>Keep it manageable</span><span id="homePct">0%</span></div></div>
+        <div class="card tip-card"><div class="tip-top">A quick reminder</div><h3>Not every forwarded message is reliable.</h3><p>Before you act on placement information, check where it came from and when it was last updated. Treat personal experiences as helpful context, not official instructions.</p><button class="btn btn-outline btn-small" onclick="showPage('stories')">Browse shared experiences →</button></div>
+      </div>
+      <div class="footer-note">Concept prototype for an INT335 Design Thinking project. Content shown here is sample/demo content and is not official LPU placement information.</div>
+    </section>
+
+    <section class="page" id="companies">
+      <div class="page-head"><div><h1>Explore companies</h1><p class="sub">A simple place to organise what to research before a placement drive.</p></div><span class="done-count">Demo directory</span></div>
+      <div class="notice">Demo notice: the companies and preparation notes below are fictional examples created to demonstrate the prototype. They are not actual openings, eligibility rules or verified LPU placement data.</div>
+      <div class="toolbar"><input class="search" id="companySearch" placeholder="Search a company or skill…" aria-label="Search companies"><select class="filter" id="companyFilter"><option value="all">All categories</option><option value="software">Software</option><option value="analytics">Analytics</option><option value="support">Support</option></select></div>
+      <div class="company-grid" id="companyGrid"></div>
+    </section>
+
+    <section class="page" id="stories">
+      <div class="page-head"><div><h1>Senior stories</h1><p class="sub">First-hand experiences can help you understand what preparation may feel like.</p></div><button class="btn btn-primary" onclick="showPage('share')">＋ Share yours</button></div>
+      <div class="notice">These are illustrative demo stories, not real interviews or verified student testimonials. Real stories should be added only with the contributor's permission and source/date details.</div>
+      <div class="toolbar"><input class="search" id="storySearch" placeholder="Search stories by topic…" aria-label="Search stories"><select class="filter" id="storyFilter"><option value="all">All stages</option><option value="aptitude">Aptitude</option><option value="technical">Technical</option><option value="hr">HR / communication</option></select></div>
+      <div class="story-grid" id="storyGrid"></div>
+    </section>
+
+    <section class="page" id="roadmap">
+      <div class="page-head"><div><h1>Your prep planner</h1><p class="sub">A flexible starter roadmap. Tick off tasks as you complete them; your progress is saved in this browser.</p></div><span class="done-count" id="roadmapProgress">0 / 6 completed</span></div>
+      <div class="notice">This is a general preparation checklist, not a promise about any company's selection process. Adjust it to your course, target role and verified placement requirements.</div>
+      <div class="roadmap" id="roadmapItems"></div>
+      <div class="card" style="margin-top:16px"><h3>Keep your plan realistic</h3><p class="sub" style="margin-top:7px">Pick a few focused tasks each week. Check the official placement notice for eligibility, dates and required documents.</p></div>
+    </section>
+
+    <section class="page" id="share">
+      <div class="page-head"><div><h1>Share an experience</h1><p class="sub">Help another student by sharing what you learned during your placement journey.</p></div></div>
+      <div class="notice">This demo form stores your entry only in this browser for demonstration. It does not upload to a server. In a real service, submissions should be reviewed and verified before being labelled as verified.</div>
+      <div class="card form-card">
+        <form id="shareForm" class="form-grid">
+          <div class="field"><label for="shareName">Name or display name</label><input id="shareName" placeholder="e.g. Senior contributor" required></div>
+          <div class="field"><label for="shareYear">Study year</label><select id="shareYear" required><option value="">Select year</option><option>3rd year</option><option>4th year</option><option>Alumni</option></select></div>
+          <div class="field"><label for="shareRole">Role / area (optional)</label><input id="shareRole" placeholder="e.g. Software role"></div>
+          <div class="field"><label for="shareStage">Experience stage</label><select id="shareStage" required><option value="">Select stage</option><option>Aptitude</option><option>Technical</option><option>HR / communication</option><option>Overall preparation</option></select></div>
+          <div class="field full"><label for="shareText">What would you like to share?</label><textarea id="shareText" placeholder="What helped you prepare? What would you tell a junior? Please avoid confidential questions or personal data." required></textarea></div>
+          <div class="field full"><label style="display:flex;gap:9px;align-items:flex-start;font-weight:600"><input id="shareConsent" type="checkbox" style="margin-top:2px" required> I agree that this sample entry can be shown in this local demo. I understand it will be labelled pending review.</label><span class="help">Only share information you are comfortable making available to other students. Do not include phone numbers, registration numbers or confidential company material.</span></div>
+          <div class="field full" style="display:flex;align-items:center;gap:10px"><button class="btn btn-primary" type="submit">Submit experience →</button><span class="help">Your entry will appear as “Pending review”.</span></div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">Company details</h2><button class="xbtn" onclick="hideModal()" aria-label="Close">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+const checklist=[
+  {title:'Choose one or two roles to explore',desc:'For example: software development, data analytics or support.'},
+  {title:'Check the official eligibility details',desc:'Use the current placement notice or official company source.'},
+  {title:'Review your core subject fundamentals',desc:'Choose topics that match the role you are exploring.'},
+  {title:'Prepare a clear project explanation',desc:'Explain the problem, your contribution and what you learned.'},
+  {title:'Practise aptitude and communication',desc:'Use short, regular practice sessions.'},
+  {title:'Ask for feedback on one mock interview',desc:'Ask a peer, mentor or senior for specific improvement points.'}
+];
+const companies=[
+ {name:'Northstar Tech',initial:'N',class:'',category:'software',type:'Software · Demo example',skills:'Programming fundamentals, problem-solving, projects',rounds:'Illustrative flow: aptitude practice, technical discussion, project conversation, HR discussion.',about:'Use this example to practise researching a company. Replace it with verified information from an official notice before relying on it.'},
+ {name:'BlueOak Analytics',initial:'B',class:'blue',category:'analytics',type:'Analytics · Demo example',skills:'Spreadsheets, SQL basics, reasoning, communication',rounds:'Illustrative flow: reasoning exercise, data task, discussion of approach, HR discussion.',about:'A sample company profile used to demonstrate how students might organise their preparation notes.'},
+ {name:'BrightDesk Services',initial:'B',class:'gold',category:'support',type:'Technology support · Demo example',skills:'Communication, troubleshooting, computer basics',rounds:'Illustrative flow: communication task, scenario questions, role discussion.',about:'A sample profile. Actual hiring stages and requirements vary by employer and role.'},
+ {name:'Orbit Systems',initial:'O',class:'pink',category:'software',type:'Software · Demo example',skills:'Data structures, debugging, teamwork, projects',rounds:'Illustrative flow: coding practice, technical conversation, project discussion.',about:'A fictional example for demonstrating the company directory and detail view.'}
+];
+const defaultStories=[
+ {name:'Demo contributor A',year:'4th year · example',stage:'aptitude',label:'Aptitude',status:'pending',text:'I found it useful to practise a little every day instead of trying to cover everything in one sitting. Reviewing mistakes helped me notice which question types needed more work.'},
+ {name:'Demo contributor B',year:'4th year · example',stage:'technical',label:'Technical',status:'pending',text:'Preparing a simple explanation of my projects helped me speak more clearly. I practised explaining what I built, what I personally worked on and what I would improve.'},
+ {name:'Demo contributor C',year:'Alumni · example',stage:'hr',label:'HR / communication',status:'pending',text:'Mock conversations helped me become more comfortable. It was useful to answer naturally and give real examples rather than memorising long answers.'}
+];
+let userStories=JSON.parse(localStorage.getItem('prepbridgeStories')||'[]');
+let done=JSON.parse(localStorage.getItem('prepbridgeDone')||'[]');
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const names={home:'Overview',companies:'Companies',stories:'Senior stories',roadmap:'Prep planner',share:'Share experience'};document.getElementById('crumbName').textContent=names[id]||'Overview';window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function renderTasks(){const html=checklist.slice(0,4).map((t,i)=>`<div class="task"><button class="check ${done.includes(i)?'done':''}" onclick="toggleTask(${i})" aria-label="Mark ${t.title}">${done.includes(i)?'✓':''}</button><div><div class="task-title">${t.title}</div><small>${t.desc}</small></div></div>`).join('');document.getElementById('homeTasks').innerHTML=html;const pct=Math.round(done.length/checklist.length*100);document.getElementById('homeBar').style.width=pct+'%';document.getElementById('homePct').textContent=pct+'%';document.getElementById('homeProgress').textContent=done.length+' of 6 done';document.getElementById('roadmapProgress').textContent=done.length+' / 6 completed';document.getElementById('roadmapItems').innerHTML=checklist.map((t,i)=>`<div class="roadmap-item"><button class="check ${done.includes(i)?'done':''}" onclick="toggleTask(${i})" aria-label="Mark ${t.title}">${done.includes(i)?'✓':''}</button><div><h3>${i+1}. ${t.title}</h3><p>${t.desc}</p></div></div>`).join('');}
+function toggleTask(i){done=done.includes(i)?done.filter(x=>x!==i):[...done,i];localStorage.setItem('prepbridgeDone',JSON.stringify(done));renderTasks();}
+function renderCompanies(){const q=(document.getElementById('companySearch').value||'').toLowerCase();const f=document.getElementById('companyFilter').value;const rows=companies.filter(c=>(f==='all'||c.category===f)&&(c.name+' '+c.skills+' '+c.type).toLowerCase().includes(q));document.getElementById('companyGrid').innerHTML=rows.length?rows.map((c,i)=>`<article class="card company-card"><div class="company-top"><div class="co-logo ${c.class}">${c.initial}</div><div style="flex:1"><h3>${c.name}</h3><div class="meta">${c.type}</div></div><span class="tag gray">Sample</span></div><p><b style="color:#405047">Explore:</b> ${c.skills}</p><div class="card-footer"><span class="meta">Preparation overview</span><button class="text-link" onclick="openCompany('${c.name}')">View details →</button></div></article>`).join(''):'<div class="empty">No matching sample profiles. Try another search.</div>';}
+function openCompany(name){const c=companies.find(x=>x.name===name);document.getElementById('modalTitle').textContent=c.name;document.getElementById('modalBody').innerHTML=`<span class="tag gray">Fictional demo profile</span><p>${c.about}</p><h3>Skills to explore</h3><p>${c.skills}</p><h3>Example preparation flow</h3><p>${c.rounds}</p><div class="notice" style="margin:12px 0 0">Before using company information in real preparation, verify it with the official employer or current placement notice.</div>`;document.getElementById('modalBackdrop').classList.add('show');}
+function hideModal(){document.getElementById('modalBackdrop').classList.remove('show')}function closeModal(e){if(e.target.id==='modalBackdrop')hideModal()}
+function renderStories(){const q=(document.getElementById('storySearch').value||'').toLowerCase();const f=document.getElementById('storyFilter').value;const all=[...userStories,...defaultStories];const rows=all.filter(s=>(f==='all'||s.stage===f)&&(s.name+' '+s.text+' '+s.label).toLowerCase().includes(q));document.getElementById('storyGrid').innerHTML=rows.length?rows.map(s=>`<article class="card story-card"><div class="story-head"><div><h3>${escapeHtml(s.name)}</h3><div class="story-info">${escapeHtml(s.year)}</div></div><span class="${s.status==='verified'?'verified':'pending'}">${s.status==='verified'?'Verified':'Demo / pending'}</span></div><span class="tag">${escapeHtml(s.label)}</span><p>“${escapeHtml(s.text)}”</p><div class="story-info">${s.status==='verified'?'Contributor-approved experience':'Illustrative sample — not a real testimonial'}</div></article>`).join(''):'<div class="empty">No stories match that search.</div>';}
+function escapeHtml(str){return String(str).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+document.getElementById('shareForm').addEventListener('submit',e=>{e.preventDefault();const entry={name:document.getElementById('shareName').value.trim(),year:document.getElementById('shareYear').value,stage:document.getElementById('shareStage').value.toLowerCase().includes('aptitude')?'aptitude':document.getElementById('shareStage').value.toLowerCase().includes('technical')?'technical':'hr',label:document.getElementById('shareStage').value,status:'pending',text:document.getElementById('shareText').value.trim()};userStories.unshift(entry);localStorage.setItem('prepbridgeStories',JSON.stringify(userStories));e.target.reset();renderStories();toast('Your demo entry was saved as pending review.');showPage('stories');});
+document.getElementById('companySearch').addEventListener('input',renderCompanies);document.getElementById('companyFilter').addEventListener('change',renderCompanies);document.getElementById('storySearch').addEventListener('input',renderStories);document.getElementById('storyFilter').addEventListener('change',renderStories);
+renderTasks();renderCompanies();renderStories();
+</script>
+</body>
+</html>
